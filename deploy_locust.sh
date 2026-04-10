@@ -9,11 +9,11 @@ kubectl label ns "$NAMESPACE" istio-injection=enabled --overwrite
 
 echo "Creating ConfigMap from locustfile.py..."
 kubectl -n "$NAMESPACE" create configmap locustfile-config \
-  --from-file=locustfile.py=./locust/locustfile.py \
+  --from-file=locustfile.py=./locustfile.py \
   --dry-run=client -o yaml | kubectl apply -f -
 
 echo "Applying Locust Deployment and Service..."
-kubectl apply -f ./locust/locust-ui.yaml
+kubectl apply -f ./locust-ui.yaml
 
 echo "Waiting for Locust pod to be ready..."
 kubectl -n "$NAMESPACE" rollout status deploy/locust --timeout=300s
