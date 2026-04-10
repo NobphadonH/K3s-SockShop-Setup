@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -lt 1 ]]; then
-  echo "Usage: $0 <victoriametrics_private_ip> [port]"
-  exit 1
-fi
-
-VM_IP="$1"
-VM_PORT="${2:-8428}"
-REMOTE_WRITE_URL="http://$VM_IP:$VM_PORT/api/v1/write"
+# Hardcoded for local Compose network resolution
+VM_HOST="local-victoriametrics"
+VM_PORT="8428"
+REMOTE_WRITE_URL="http://$VM_HOST:$VM_PORT/api/v1/write"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -28,4 +24,3 @@ helm upgrade --install vmagent victoria-metrics/victoria-metrics-agent \
   -f "$SCRIPT_DIR/vmagent-values.yaml"
 
 kubectl get pods -n monitoring
-#kubectl logs -n monitoring deploy/vmagent-victoria-metrics-agent --tail=100

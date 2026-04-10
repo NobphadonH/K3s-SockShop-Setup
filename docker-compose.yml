@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:latest
+    container_name: local-victoriametrics
+    ports:
+      - "8428:8428"
+    command:
+      - "-retentionPeriod=1d" # Perfect for local dev
+    networks:
+      - kind-net
+
+networks:
+  kind-net:
+    name: kind # This connects directly to the network the kind CLI created
+    external: true
