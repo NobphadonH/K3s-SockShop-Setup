@@ -1,4 +1,10 @@
-### Deploy SockShop, Victoria TSDB, Agent in local
+### Deploy SockShop, Victoria TSDB, Agent in local (using http://local-victoriametrics:8428 as tsdb url)
+
+# Deploy Victoria TSDB
+```bash
+docker-compose up -d --build
+```
+
 # Create Kind Cluster
 ```bash
 kind create cluster --name kind-sock-shop-cluster
